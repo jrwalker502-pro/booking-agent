@@ -4,7 +4,7 @@ import type { BusinessConfig, UiConfig } from "../config-types";
 export const ui: UiConfig = {
   businessName: "Sharp Line Barbershop",
   tagline: "Fades · beard work · lineups · hot-towel shaves — Roswell, GA",
-  logoSrc: "",
+  logoSrc: "/logo-barber.svg",
   brandColor: "#1F2937",
   greeting:
     "Welcome to Sharp Line! What are you looking for — cut, fade, beard, lineup? Got a barber you want, or first available? I'll get you a time.",

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lumiere Hair Studio logo">
+  <defs>
+    <linearGradient id="lm-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C49A6C"/>
+      <stop offset="1" stop-color="#9A6B43"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lm-grad)"/>
+  <g stroke="#FFF8F0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="45" r="5.5"/>
+    <circle cx="38" cy="45" r="5.5"/>
+    <path d="M25.5 41 L46 16"/>
+    <path d="M34.5 41 L18 16"/>
+  </g>
+  <circle cx="31.8" cy="31" r="1.8" fill="#FFF8F0"/>
+</svg>

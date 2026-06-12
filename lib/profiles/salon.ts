@@ -5,7 +5,7 @@ import type { BusinessConfig, UiConfig } from "../config-types";
 export const ui: UiConfig = {
   businessName: "Lumière Hair Studio",
   tagline: "Balayage · highlights · color correction · cuts — Roswell, GA",
-  logoSrc: "",
+  logoSrc: "/logo-salon.svg",
   brandColor: "#B07D56",
   greeting:
     "Hi, welcome to Lumière! Tell me what you're after — a cut, balayage, highlights, all-over color, or a color fix — and feel free to send a photo of your hair now and the look you want. I'll guide you and get you booked.",
