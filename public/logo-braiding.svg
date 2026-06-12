@@ -1,0 +1,14 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crowned Roots Braiding logo">
+  <defs>
+    <linearGradient id="cr-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9B3A72"/>
+      <stop offset="1" stop-color="#5E2049"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cr-grad)"/>
+  <g fill="none" stroke="#F3E4D7" stroke-width="3.6" stroke-linecap="round">
+    <path d="M24 15 c 8 5 8 12 0 17 c -8 5 -8 12 0 17"/>
+    <path d="M32 15 c -8 5 -8 12 0 17 c 8 5 8 12 0 17"/>
+    <path d="M40 15 c 8 5 8 12 0 17 c -8 5 -8 12 0 17"/>
+  </g>
+</svg>
