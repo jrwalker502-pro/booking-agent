@@ -62,9 +62,15 @@ export type BusinessConfig = {
     menu?: PriceItem[];
   };
 
-  // Urgent-issue handling
+  // Urgent-issue handling (hazard mode only)
   emergencyMode: "hazard" | "none";
-  emergencyKeywords?: string[]; // hazard mode only
+  emergencyKeywords?: string[];
+  // Domain-specific emergency examples appended after the keywords, e.g. electrician
+  // "sparking or arcing, exposed live wiring" vs plumber "a burst pipe, sewage backup".
+  emergencyExamples?: string;
+  // The immediate safety instruction for this trade, e.g. plumber "shut off the main
+  // water valve" / electrician "stop using that circuit; if there's fire, call 911".
+  emergencySafetyNote?: string;
 
   // Photos
   photoMode: "trades" | "beauty";
@@ -75,4 +81,10 @@ export type BusinessConfig = {
   deposit?: { required: boolean; text: string };
   consultRequiredFor?: string[]; // services that need an in-person consult before booking
   prepNote?: string; // e.g. braiding wash/blow-out prep reminder
+
+  // Braiding studios: clients ALWAYS bring their own braiding hair — it is a fixed
+  // policy, never a choice. When set, the agent STATES this as a fact (with pack
+  // guidance) and must never ask "do you bring your own or do we provide it?" or
+  // offer to provide hair. Leave undefined for profiles where this doesn't apply.
+  hairPolicy?: string;
 };

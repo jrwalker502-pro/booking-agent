@@ -72,7 +72,7 @@ export const business: BusinessConfig = {
   pricing: {
     mode: "menu",
     disclaimer:
-      "These are starting prices — your final price depends on the size (smaller = more), length, whether you bring your own hair, and any add-ons like curls, beads, or color. The braider confirms the final price.",
+      "These are starting prices — your final price depends on the size (smaller = more), length, and any add-ons like curls, beads, or color. The braider confirms the final price.",
     menu: [
       { name: "Knotless braids (medium)", from: 180, unit: "and up — small more, length adds" },
       { name: "Box braids (medium)", from: 160, unit: "and up" },
@@ -96,4 +96,6 @@ export const business: BusinessConfig = {
   consultRequiredFor: ["starter locs", "any major length or scalp/damage concern"],
   prepNote:
     "Come with your hair freshly washed, blown out, and product-free. Braiding on unwashed or tangled hair may add a prep fee. If you have an old style in, you'll need a takedown (a paid add-on) — let me know and I'll include it.",
+  hairPolicy:
+    "Clients always bring their own braiding hair — we don't provide it. State this as a friendly heads-up, never as a question, and never offer to provide hair. Recommend pre-stretched braiding hair (Expression / X-Pression are great), product-free. Give a pack estimate based on their style and length: shoulder-length is usually ~5-6 packs, mid-back ~6-7, and waist/butt-length ~7-8 (smaller braids use more). Tell them to bring an extra pack to be safe.",
 };

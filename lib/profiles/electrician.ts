@@ -102,5 +102,9 @@ export const business: BusinessConfig = {
     "fire",
     "emergency",
   ],
+  emergencyExamples:
+    "an electrical burning smell, sparking or arcing, a hot or scorched outlet or panel, exposed live wiring, someone getting shocked, or a total loss of power to a home with infants, elderly, or medically vulnerable people in it",
+  emergencySafetyNote:
+    "If they mention smoke, sparks, or a burning smell, also tell them to stop using that circuit, and if there's any sign of fire to leave the home and call 911.",
   photoMode: "trades",
 };

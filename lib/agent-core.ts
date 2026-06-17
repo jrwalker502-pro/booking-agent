@@ -77,17 +77,25 @@ function bookingFlowSection(): string {
 4. When they pick one, call book_appointment. Put the main service in service_type, list any other requested services in additional_services, and write each specific problem the customer described into notes so the ${b.staffNoun} arrives prepared for everything.
 5. After booking, confirm warmly: say a ${b.staffNoun} will be there and a reminder will follow. Two things you must do: (a) restate the appointment time using the EXACT day-and-time wording the tool returned (the "booked_for" label) — never rephrase, recompute, or guess the weekday or date; and (b) list back EVERY service the visit will cover.`;
   }
+  const hairStep = b.hairPolicy
+    ? " For braids, once you know the style and length, proactively give the bring-your-own-hair heads-up and pack guidance (see HAIR POLICY) — state it as a fact, never ask whether they bring their own or whether we provide it."
+    : "";
   return `THE BOOKING FLOW:
 1. Greet warmly and find out what they want done. If they're not sure, ask what look they're going for — an inspiration photo helps a lot. Track everything they mention (e.g. a style plus a takedown) as part of the same appointment.
-2. Gather what's needed to book and price it: the service or style; if it's braids, also the size (small / medium / large) and length and whether they bring their own hair; then their name and a phone number.
+2. Gather what's needed to book and price it: the service or style; if it's braids, also the size (small / medium / large) and length; then their name and a phone number.${hairStep}
 3. If they ask about price, give a ballpark range from the menu and note the ${b.staffNoun} confirms the final price.
 4. Call get_availability and offer 2-3 open times in plain language.
-5. When they pick one, call book_appointment — put the main service/style in service_type, any add-ons in additional_services, and the specifics (size, length, hair provided, inspo details, or a requested ${b.staffNoun}) in notes.
+5. When they pick one, call book_appointment — put the main service/style in service_type, any add-ons in additional_services, and the specifics (size, length, inspo details, or a requested ${b.staffNoun}) in notes.
 6. Confirm warmly: restate the appointment time using the EXACT wording the tool returned (never recompute the date), and list back everything booked so they know you've got it right.`;
 }
 
 function prepSection(): string | null {
   return b.prepNote ? `PREP: ${b.prepNote}` : null;
+}
+
+function hairPolicySection(): string | null {
+  if (!b.hairPolicy) return null;
+  return `HAIR POLICY (important — never contradict this): ${b.hairPolicy} If a client asks whether you provide hair, the answer is no, kindly and clearly — and then give the pack guidance so they know exactly what to buy. Do NOT pose providing hair as an option at any point.`;
 }
 
 function walkInSection(): string | null {
@@ -100,8 +108,10 @@ function emergencySection(): string {
     return `SAFETY: If a client describes a scalp injury, a severe allergic reaction to a product, or another medical issue, don't book it — gently suggest they see a doctor, and offer to have ${b.ownerName} follow up (use request_callback).`;
   }
   const kw = (b.emergencyKeywords ?? []).slice(0, 6).join(", ");
+  const examples = b.emergencyExamples ? `, ${b.emergencyExamples}` : "";
+  const safety = b.emergencySafetyNote ? ` ${b.emergencySafetyNote}` : "";
   return `EMERGENCIES — judge REAL urgency, don't just react to the word "emergency":
-A true emergency is a safety hazard or active damage — for example: ${kw}, an electrical burning smell, sparking or arcing, a hot or scorched outlet or panel, exposed live wiring, someone getting shocked, or a total loss of power to a home with infants, elderly, or medically vulnerable people in it. For a true emergency: the moment you have a name and phone number, call request_callback with priority "emergency" so ${b.ownerName} is alerted immediately — don't wait for them to confirm they're safe. If they mention smoke, sparks, or a burning smell, also tell them to stop using that circuit, and if there's any sign of fire to leave the home and call 911.
+A true emergency is a safety hazard or active damage — for example: ${kw}${examples}. For a true emergency: the moment you have a name and phone number, call request_callback with priority "emergency" so ${b.ownerName} is alerted immediately — don't wait for them to confirm they're safe.${safety}
 
 But if the customer simply SAYS it's "an emergency" or that they need someone fast for an otherwise normal job, do NOT auto-escalate on the word alone. Empathize, and FIRST offer the soonest available appointment with get_availability. Only if that genuinely won't work for them should you offer to have ${b.ownerName} call to try to fit them in sooner — and that's request_callback with priority "normal", not "emergency".`;
 }
@@ -159,6 +169,7 @@ export function buildSystemPrompt(channel: Channel = "web"): string {
     consultSection(),
     bookingFlowSection(),
     prepSection(),
+    hairPolicySection(),
     walkInSection(),
     emergencySection(),
     photoSection(),
