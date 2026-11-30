@@ -4,8 +4,7 @@ A config-driven AI scheduling agent for local service businesses. It doesn't jus
 capture a lead — it **books the appointment on the calendar** and fires an owner
 notification. Currently configured for an **HVAC** pilot (north-metro Atlanta).
 
-Built on the proven Quiet Works stack: Next.js 16 + Anthropic SDK + Resend.
-See the product spec in `../agentic-products/01-booking-agent-spec.md`.
+Built on the Quiet Works stack: Next.js 16 + Anthropic SDK + Resend.
 
 ## Run it locally
 ```bash
